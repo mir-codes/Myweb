@@ -1,0 +1,18 @@
+/* TEAM */
+  Developer: Mir Asadul Haque
+  Role: Senior Associate / Senior Software Engineer
+  Contact: mir.netcore [at] gmail.com
+  Site: https://myweb-opal.vercel.app/
+  LinkedIn: https://www.linkedin.com/in/mir-haque/
+  GitHub: https://github.com/mir-codes
+  Instagram: https://www.instagram.com/mir.ific
+  Location: Bhubaneswar, Odisha, India
+
+/* SITE */
+  Last update: 2026-12-29
+  Language: English
+  Doctype: HTML5
+  Standards: HTML5, CSS3, JavaScript
+  Stack: Bootstrap, jQuery, Typed.js, AOS, Google Fonts, Boxicons, IcoFont
+  Hosting: Vercel
+  Analytics: Cloudflare Web Analytics

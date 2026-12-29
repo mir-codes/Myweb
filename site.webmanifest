@@ -1,0 +1,25 @@
+{
+  "name": "Mir Asadul Haque",
+  "short_name": "Mir Haque",
+  "description": "Senior Software Engineer with 6+ years of experience in .NET Core, C#, Angular, React, Azure, SQL Server, and Microservices, based in Bhubaneswar, Odisha, India.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#040b14",
+  "theme_color": "#040b14",
+  "icons": [
+    {
+      "src": "/assets/img/favicon.png",
+      "sizes": "32x32",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/img/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
