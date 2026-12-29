@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/mir-asadul-haque",
+      "destination": "/",
+      "permanent": true
+    }
+  ]
+}
