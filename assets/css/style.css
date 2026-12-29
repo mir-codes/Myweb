@@ -23,22 +23,22 @@ h1, h2, h3, h4, h5, h6 {
 .back-to-top {
   position: fixed;
   display: none;
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50px;
   right: 15px;
   bottom: 15px;
   background: #149ddd;
   color: #fff;
-  transition: display 0.5s ease-in-out;
+  transition: background 0.2s ease-in-out;
   z-index: 99999;
 }
 
 .back-to-top i {
   font-size: 24px;
   position: absolute;
-  top: 7px;
-  left: 8px;
+  top: 10px;
+  left: 10px;
 }
 
 .back-to-top:hover {
@@ -56,9 +56,8 @@ h1, h2, h3, h4, h5, h6 {
   left: 0;
   bottom: 0;
   width: 300px;
-  transition: all ease-in-out 0.5s;
+  transition: all 0.5s ease-in-out;
   z-index: 9997;
-  transition: all 0.5s;
   padding: 0 15px;
   background: #040b14;
   overflow-y: auto;
@@ -68,10 +67,13 @@ h1, h2, h3, h4, h5, h6 {
   margin: 15px auto;
   display: block;
   width: 120px;
+  height: 120px;
+  object-fit: cover;
   border: 8px solid #2c2f3f;
 }
 
-#header .profile h1 {
+#header .profile h1,
+#header .profile .profile-name {
   font-size: 24px;
   margin: 0;
   padding: 0;
@@ -81,23 +83,26 @@ h1, h2, h3, h4, h5, h6 {
   font-family: "Poppins", sans-serif;
 }
 
-#header .profile h1 a, #header .profile h1 a:hover {
+#header .profile h1 a, #header .profile h1 a:hover,
+#header .profile .profile-name a, #header .profile .profile-name a:hover {
   color: #fff;
   text-decoration: none;
 }
 
 #header .profile .social-links a {
   font-size: 18px;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   background: #212431;
   color: #fff;
   line-height: 1;
-  padding: 8px 0;
-  margin-right: 4px;
+  padding: 0;
+  margin: 0 4px;
   border-radius: 50%;
   text-align: center;
-  width: 36px;
-  height: 36px;
+  width: 44px;
+  height: 44px;
   transition: 0.3s;
 }
 
@@ -114,6 +119,7 @@ h1, h2, h3, h4, h5, h6 {
 @media (max-width: 1199px) {
   #header {
     left: -300px;
+    max-width: calc(100vw - 56px);
   }
   #main {
     margin-left: 0;
@@ -170,14 +176,24 @@ h1, h2, h3, h4, h5, h6 {
   right: 15px;
   top: 15px;
   z-index: 9998;
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   border: 0;
-  background: none;
+  border-radius: 50%;
+  background: rgba(4, 11, 20, 0.72);
   font-size: 24px;
   transition: all 0.4s;
-  outline: none !important;
   line-height: 1;
   cursor: pointer;
-  text-align: right;
+  text-align: center;
+}
+
+.mobile-nav-toggle:focus-visible {
+  outline: 2px solid #149ddd;
+  outline-offset: 2px;
 }
 
 .mobile-nav-toggle i {
@@ -200,8 +216,11 @@ h1, h2, h3, h4, h5, h6 {
 # Hero Section
 --------------------------------------------------------------*/
 #hero {
+  position: relative;
   width: 100%;
-  height: 100vh;
+  min-height: 100vh;
+  min-height: 100svh;
+  height: auto;
   background: url("../img/111.png") top center;
   background-size: cover;
 }
@@ -220,7 +239,9 @@ h1, h2, h3, h4, h5, h6 {
 #hero .hero-container {
   position: relative;
   z-index: 2;
-  min-width: 300px;
+  min-width: 0;
+  max-width: 100%;
+  padding: 0 20px;
 }
 
 #hero h1 {
@@ -253,12 +274,12 @@ h1, h2, h3, h4, h5, h6 {
 
 @media (max-width: 768px) {
   #hero h1 {
-    font-size: 28px;
-    line-height: 36px;
+    font-size: 32px;
+    line-height: 40px;
   }
-  #hero h2 {
+  #hero p {
     font-size: 18px;
-    line-height: 24px;
+    line-height: 28px;
     margin-bottom: 30px;
   }
 }
@@ -382,10 +403,11 @@ section {
 }
 
 /*--------------------------------------------------------------
-# Akills
+# Skills
 --------------------------------------------------------------*/
 .skills .progress {
-  height: 50px;
+  height: auto;
+  margin-bottom: 18px;
   display: block;
   background: none;
 }
@@ -395,6 +417,8 @@ section {
   margin: 0 0 6px 0;
   text-transform: uppercase;
   display: block;
+  font-size: 14px;
+  line-height: 1.4;
   font-weight: 600;
   font-family: "Poppins", sans-serif;
   color: #050d18;
@@ -435,7 +459,7 @@ section {
 }
 
 .resume .resume-item h4 {
-  line-height: 18px;
+  line-height: 1.3;
   font-size: 18px;
   font-weight: 600;
   text-transform: uppercase;
@@ -444,7 +468,8 @@ section {
   margin-bottom: 10px;
 }
 
-.resume .resume-item h5 {
+.resume .resume-item h5,
+.resume .resume-item .resume-date {
   font-size: 16px;
   background: #e4edf9;
   padding: 5px 15px;
@@ -485,7 +510,6 @@ section {
 }
 
 .portfolio #portfolio-flters {
-  padding: 0;
   margin: 0 auto 35px auto;
   list-style: none;
   text-align: center;
@@ -645,29 +669,9 @@ section {
     height: 337px;
     object-fit: cover;
     margin: 0 auto;
-    border: 3px solid #d70606;
+    border: 3px solid #31afdd;
     border-radius: 5%;
-    border-color: #31afdd;
-    position: relative; /* Needed to position the shine */
-    overflow: hidden; /* Hide the gradient when it's outside the image bounds */
     transition: transform 0.3s ease, border-color 0.3s ease;
-}
-
-/* Shine effect */
-.testimonials .testimonial-item .testimonial-img::after {
-    content: "";
-    position: absolute;
-    top: -100%; /* Start above the image */
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: linear-gradient(to bottom, rgba(255, 255, 255, 0.5), rgba(255, 255, 255, 0));
-    transition: top 0.5s ease-in-out;
-}
-
-/* Hover effect: shine animation from top to bottom */
-.testimonials .testimonial-item .testimonial-img:hover::after {
-    top: 100%; /* Move the shine from top to bottom */
 }
 
 /* Optional: Hover effect for the image itself */
@@ -745,11 +749,14 @@ section {
 
 .testimonials .owl-dot {
   display: inline-block;
-  margin: 0 5px;
-  width: 12px;
-  height: 12px;
+  margin: 0 2px;
+  width: 28px;
+  height: 28px;
+  padding: 8px;
+  border: 0;
   border-radius: 50%;
   background-color: #ddd !important;
+  background-clip: content-box;
 }
 
 .testimonials .owl-dot.active {
@@ -758,7 +765,7 @@ section {
 
 @media (max-width: 767px) {
   .testimonials {
-    margin: 30px 10px;
+    margin: 0;
   }
 }
 
@@ -828,6 +835,7 @@ background: transparent;
   transition: all 0.3s ease-in-out;
 }
 
+.contact .info h3,
 .contact .info h4 {
   padding: 0 0 0 60px;
   font-size: 22px;
@@ -841,6 +849,7 @@ background: transparent;
   margin-bottom: 20px;
   font-size: 14px;
   color: #173b6c;
+  overflow-wrap: anywhere;
 }
 
 .contact .info .email p {
@@ -904,9 +913,13 @@ background: transparent;
   border-radius: 8px;
   border: 1px solid #ccc;
   padding: 12px 15px;
-  font-size: 15px;
+  font-size: 16px;
   box-sizing: border-box;
   transition: 0.3s;
+}
+
+.contact .php-email-form .form-group input {
+  min-height: 44px;
 }
 
 .contact .php-email-form .form-group input:focus,
@@ -993,11 +1006,20 @@ background: transparent;
 
 .contact .php-email-form input[type="text"]:focus, 
 .contact .php-email-form textarea:focus {
-  outline: none;
   border: 2px solid #149ddd;
 }
 
+.contact .php-email-form input[type="text"]:focus-visible,
+.contact .php-email-form textarea:focus-visible {
+  outline: 2px solid #149ddd;
+  outline-offset: 2px;
+}
+
 @media (max-width: 768px) {
+  .contact {
+    padding-bottom: 60px;
+  }
+
   .contact .php-email-form {
     padding: 20px;
   }
@@ -1187,7 +1209,7 @@ background: transparent;
   #footer {
     position: static;
     width: auto;
-    padding-right: 20px 15px;
+    padding: 20px 15px;
   }
 }
 
@@ -1204,61 +1226,4 @@ background: transparent;
 .btn:hover {
   background-color: RoyalBlue;
 }
-/*slider switch css */
-.theme-switch-wrapper {
-  display: flex;
-  align-items: center;
-  
-  em {
-    margin-left: 10px;
-    font-size: 1rem;
-  }
-}
-.theme-switch {
-  display: inline-block;
-  height: 34px;
-  position: relative;
-  width: 60px;
-}
 
-.theme-switch input {
-  display:none;
-}
-
-.slider {
-  background-color: #ccc;
-  bottom: 0;
-  cursor: pointer;
-  left: 0;
-  position: absolute;
-  right: 0;
-  top: 0;
-  transition: .4s;
-}
-
-.slider:before {
-  background-color: #fff;
-  bottom: 4px;
-  content: "";
-  height: 26px;
-  left: 4px;
-  position: absolute;
-  transition: .4s;
-  width: 26px;
-}
-
-input:checked + .slider {
-  background-color: #66bb6a;
-}
-
-input:checked + .slider:before {
-  transform: translateX(26px);
-}
-
-.slider.round {
-  border-radius: 34px;
-}
-
-.slider.round:before {
-  border-radius: 50%;
-}
